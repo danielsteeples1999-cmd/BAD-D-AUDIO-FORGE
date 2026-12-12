@@ -93,6 +93,10 @@ test("regression comparator catches new clipping and silence", () => {
   assert.equal(result.status, "REGRESSION");
 });
 
+test("regression comparator fails closed on empty reports", () => {
+  assert.throws(() => compareReports({ results: [] }, { results: [] }), /at least one result/);
+});
+
 test("sample analysis never labels sample peak as true peak or LUFS", () => {
   const result = analyzeWav(fixture("sine-440hz"));
   assert.match(result.measurement_scope, /not EBU R128 integrated loudness or true peak/);
