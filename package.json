@@ -1,6 +1,6 @@
 {
   "name": "bad-d-audio-forge",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Standalone BAD-D specialist audio experimentation and independent truth-benchmark lab",
   "scripts": {
@@ -13,6 +13,7 @@
     "transition:check": "node tools/transition-check.cjs",
     "stems:reconstruct": "node tools/stem-reconstruction.cjs",
     "test": "node --test tools/audio-truth-bench.test.cjs tools/detector-benchmark.test.cjs",
-    "self-test": "node tools/self-test.cjs && node tools/audio-probe-regression-test.cjs && node --test tools/audio-truth-bench.test.cjs tools/detector-benchmark.test.cjs"
+    "self-test": "node tools/self-test.cjs && node tools/audio-probe-regression-test.cjs && node --test tools/audio-truth-bench.test.cjs tools/detector-benchmark.test.cjs",
+    "validators:probe": "node tools/validator-probe.cjs"
   }
 }
