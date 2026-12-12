@@ -7,7 +7,7 @@ const path = require("node:path");
 const { analyzeWav } = require("./wav-metrics.cjs");
 
 function findJson(stderr) {
-  const matches = stderr.match(/\{\\s*"input_i"\\s*:[\\s\\S]*?\\}/g);
+  const matches = stderr.match(/\{\s*"input_i"\s*:[\s\S]*?\}/g);
   if (!matches || !matches.length) return null;
   for (const candidate of matches.reverse()) {
     try { return JSON.parse(candidate); } catch { /* try the next JSON block */ }
