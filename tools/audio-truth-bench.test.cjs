@@ -10,6 +10,7 @@ const { analyzeWav, readWav } = require("./wav-metrics.cjs");
 const { checkTransition } = require("./transition-check.cjs");
 const { evaluateReconstruction } = require("./stem-reconstruction.cjs");
 const { compareReports } = require("./compare-bench.cjs");
+const { probe } = require("./validator-probe.cjs");
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "bad-d-audio-truth-"));
 const fixtureDir = path.join(temp, "fixtures");
@@ -96,6 +97,26 @@ test("sample analysis never labels sample peak as true peak or LUFS", () => {
   assert.match(result.measurement_scope, /not EBU R128 integrated loudness or true peak/);
   assert.equal(Object.hasOwn(result.overall, "truePeakDbtp"), false);
   assert.equal(Object.hasOwn(result.overall, "integratedLufs"), false);
+});
+
+test("validator probe distinguishes detected tools from unavailable tools", () => {
+  const fakeSpawn = (command, args) => {
+    if (command === process.execPath) return { status: 0, stdout: "v20.0.0", stderr: "" };
+    if (command === "ffmpeg" && args[0] === "-version") return { status: 0, stdout: "ffmpeg version test", stderr: "" };
+    if (command === "ffmpeg" && args.includes("-filters")) return { status: 0, stdout: " ... loudnorm ... ", stderr: "" };
+    if (command === "pkg-config") return { status: 1, stdout: "", stderr: "not found" };
+    if (command === "python3") return { status: 0, stdout: "no", stderr: "" };
+    if (command === "visqol") return { status: 127, stdout: "", stderr: "not found" };
+    if (command === "adb") return { status: 127, stdout: "", stderr: "not found" };
+    return { status: 127, stdout: "", stderr: "not found" };
+  };
+  const result = probe(fakeSpawn);
+  assert.equal(result.tools.ffmpeg.status, "AVAILABLE");
+  assert.equal(result.tools.ffmpegLoudnorm.status, "AVAILABLE");
+  assert.equal(result.tools.libebur128.status, "BLOCKED");
+  assert.equal(result.tools.versa.status, "BLOCKED");
+  assert.equal(result.tools.visqol.status, "BLOCKED");
+  assert.equal(result.tools.androidAdb.status, "BLOCKED");
 });
 
 test.after(() => fs.rmSync(temp, { recursive: true, force: true }));
