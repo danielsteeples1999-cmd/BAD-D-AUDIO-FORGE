@@ -12,6 +12,7 @@ Create repeatable, independent evidence for audio behaviour before any result is
 - Transition seam inspection around a supplied timestamp.
 - Stem sum-reconstruction residual measurement.
 - Baseline/candidate report comparison with explicit review thresholds.
+- Repeated parser/measurement soak with wall time, CPU time, process RSS and deterministic output hash.
 - Node test suite for the deterministic fixtures and fail-closed inputs.
 
 ## Run
@@ -34,6 +35,7 @@ Run `npm run validators:probe` to record which optional validators and Android A
 node tools/transition-check.cjs transition.wav --at 42.5
 node tools/stem-reconstruction.cjs original.wav --stems drums.wav bass.wav vocals.wav other.wav
 node tools/compare-bench.cjs baseline.json candidate.json comparison.json
+node tools/soak-bench.cjs reference.wav --runs 30 --warmup 2 --out artifacts/soak.json
 \`\`\`
 
 Transition seam values are numerical warning signals, not a perceptual score. Stem reconstruction measures whether stems sum back to the source; it does not prove good isolation. Human listening remains a separate evidence stream.
