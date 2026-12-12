@@ -30,6 +30,7 @@ Start here:
 
 - [Audio Truth Bench](docs/AUDIO-TRUTH-BENCH.md)
 - [Baseline and acceptance protocol](docs/BASELINE-AND-ACCEPTANCE-PROTOCOL.md)
+- [BPM and key detector accuracy benchmark](docs/DETECTOR-ACCURACY-BENCHMARK.md)
 - [External validators: FFmpeg, libebur128, VERSA, ViSQOL](docs/EXTERNAL-VALIDATORS.md)
 - [Android real-device protocol](docs/ANDROID-REAL-DEVICE-PROTOCOL.md)
 - [Proposed production adapter contract](docs/PRODUCTION-ADAPTER-CONTRACT.md)
@@ -37,3 +38,5 @@ Start here:
 Run \`npm test\`, then \`node tools/fixture-pack.cjs artifacts/fixtures\`, then \`node tools/truth-bench.cjs artifacts/fixtures/*.wav\`.
 
 No private production code or music is included. The adapter contract is proposed only; no production connection, merge or deployment is authorised by this lab.
+
+BPM/key detector exports can be scored with `node tools/detector-benchmark.cjs manifest.json result.json`.
