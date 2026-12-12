@@ -11,6 +11,7 @@ const { checkTransition } = require("./transition-check.cjs");
 const { evaluateReconstruction } = require("./stem-reconstruction.cjs");
 const { compareReports } = require("./compare-bench.cjs");
 const { probe } = require("./validator-probe.cjs");
+const { runSoak } = require("./soak-bench.cjs");
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "bad-d-audio-truth-"));
 const fixtureDir = path.join(temp, "fixtures");
@@ -117,6 +118,15 @@ test("validator probe distinguishes detected tools from unavailable tools", () =
   assert.equal(result.tools.versa.status, "BLOCKED");
   assert.equal(result.tools.visqol.status, "BLOCKED");
   assert.equal(result.tools.androidAdb.status, "BLOCKED");
+});
+
+test("soak benchmark records repeatable timings, CPU and memory", () => {
+  const result = runSoak(fixture("sine-440hz"), { runs: 3, warmup: 1 });
+  assert.equal(result.status, "PROVEN");
+  assert.equal(result.configuration.measuredRuns, 3);
+  assert.equal(result.determinism.identicalAcrossRuns, true);
+  assert.ok(result.performance.wallTimeMs.mean > 0);
+  assert.ok(result.performance.peakRssBytes > 0);
 });
 
 test.after(() => fs.rmSync(temp, { recursive: true, force: true }));
