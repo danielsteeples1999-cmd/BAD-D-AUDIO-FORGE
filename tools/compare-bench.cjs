@@ -13,6 +13,10 @@ const DEFAULT_THRESHOLDS = {
 };
 
 function compareReports(baseline, candidate, thresholds = {}) {
+  if (!Array.isArray(baseline?.results) || baseline.results.length === 0 ||
+      !Array.isArray(candidate?.results) || candidate.results.length === 0) {
+    throw new Error("Both reports must contain at least one result.");
+  }
   const limits = { ...DEFAULT_THRESHOLDS, ...thresholds };
   const baseByName = new Map((baseline.results || []).map(item => [path.basename(item.input || ""), item]));
   const comparisons = [];
@@ -57,10 +61,10 @@ function compareReports(baseline, candidate, thresholds = {}) {
   return {
     schema: "bad-d.audio-regression.v1",
     status: comparisons.some(item => item.status === "REGRESSION") ? "REGRESSION" :
-      comparisons.some(item => item.status === "REVIEW" || item.status === "INCOMPARABLE") ? "REVIEW" : "NO_MATERIAL_CHANGE",
+      comparisons.length === 0 || comparisons.some(item => item.status === "REVIEW" || item.status === "INCOMPARABLE") ? "REVIEW" : "NO_MATERIAL_CHANGE",
     thresholds: limits,
     comparisons,
-    note: "Automated thresholds are triage signals. They do not establish perceptual improvement or replace human listening."
+    note: "Reports are paired by input basename. Only compare runs where that basename represents the same source track/fixture and the same analysis conditions. Automated thresholds are triage signals; they do not establish perceptual improvement or replace human listening."
   };
 }
 
