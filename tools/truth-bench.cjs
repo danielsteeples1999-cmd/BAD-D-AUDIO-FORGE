@@ -7,11 +7,12 @@ const path = require("node:path");
 const { analyzeWav } = require("./wav-metrics.cjs");
 
 function findJson(stderr) {
-  const start = stderr.lastIndexOf('{\n  "input_i"');
-  if (start < 0) return null;
-  const end = stderr.indexOf("\n}", start);
-  if (end < 0) return null;
-  try { return JSON.parse(stderr.slice(start, end + 2)); } catch { return null; }
+  const matches = stderr.match(/\{\\s*"input_i"\\s*:[\\s\\S]*?\\}/g);
+  if (!matches || !matches.length) return null;
+  for (const candidate of matches.reverse()) {
+    try { return JSON.parse(candidate); } catch { /* try the next JSON block */ }
+  }
+  return null;
 }
 
 function getFfmpegVersion(binary) {
