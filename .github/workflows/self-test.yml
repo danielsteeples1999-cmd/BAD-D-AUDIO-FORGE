@@ -26,6 +26,8 @@ jobs:
           sudo apt-get install --yes ffmpeg
       - name: Run deterministic unit and regression tests
         run: npm run self-test
+      - name: Probe optional validator availability
+        run: node tools/validator-probe.cjs > "$RUNNER_TEMP/validator-capabilities.json"
       - name: Generate audio fixtures
         run: node tools/fixture-pack.cjs "$RUNNER_TEMP/fixtures"
       - name: Run FFmpeg EBU R128 measurements
@@ -37,6 +39,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: audio-forge-truth-${{ github.run_id }}
-          path: ${{ runner.temp }}/audio-truth-report.json
+          path: |
+            ${{ runner.temp }}/audio-truth-report.json
+            ${{ runner.temp }}/validator-capabilities.json
           if-no-files-found: error
           retention-days: 30
