@@ -40,3 +40,5 @@ Run \`npm test\`, then \`node tools/fixture-pack.cjs artifacts/fixtures\`, then 
 No private production code or music is included. The adapter contract is proposed only; no production connection, merge or deployment is authorised by this lab.
 
 BPM/key detector exports can be scored with `node tools/detector-benchmark.cjs manifest.json result.json`.
+
+Run `npm run validators:probe` to record which optional validators and Android ADB tools are actually available on the current machine. Detection is not proof of integration or validation.
