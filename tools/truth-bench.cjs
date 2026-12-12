@@ -61,8 +61,10 @@ function measureR128(filename, binary = "ffmpeg") {
     relativeThresholdLufs: number("input_thresh"),
     targetOffsetLufs: number("target_offset")
   };
-  const required = ["integratedLufs", "truePeakDbtp", "loudnessRangeLu"];
-  if (required.some(key => metrics[key] === null)) {
+  const digitalSilence = /^-inf$/i.test(String(parsed.input_i)) && /^-inf$/i.test(String(parsed.input_tp));
+  if ((!digitalSilence && metrics.integratedLufs === null) ||
+      (!digitalSilence && metrics.truePeakDbtp === null) ||
+      metrics.loudnessRangeLu === null) {
     return { status: "FAILED", reason: "incomplete_loudnorm_result", raw: parsed, tool: binary, version };
   }
   return {
@@ -70,6 +72,7 @@ function measureR128(filename, binary = "ffmpeg") {
     method: "FFmpeg loudnorm analysis pass (EBU R128 / ITU-R BS.1770 implementation)",
     tool: "ffmpeg",
     version,
+    digitalSilence,
     metrics
   };
 }
