@@ -28,6 +28,8 @@ A report can be \`PROVEN\`, \`PARTIAL\`, \`BLOCKED\` or \`FAILED\`. If FFmpeg is
 
 ## Other probes
 
+Run `npm run validators:probe` to record which optional validators and Android ADB tools are detected on the current machine. This is capability discovery only, not integration or verification.
+
 \`\`\`bash
 node tools/transition-check.cjs transition.wav --at 42.5
 node tools/stem-reconstruction.cjs original.wav --stems drums.wav bass.wav vocals.wav other.wav
