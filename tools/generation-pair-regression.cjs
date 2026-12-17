@@ -98,8 +98,9 @@ if (require.main === module) {
     }, null, 2));
     process.exit(2);
   }
-  const pair = JSON.parse(fs.readFileSync(inputPath, "utf8"));
-  console.log(JSON.stringify(comparePair(pair), null, 2));
+  const input = JSON.parse(fs.readFileSync(inputPath, "utf8"));
+  const output = Array.isArray(input) ? input.map(comparePair) : comparePair(input);
+  console.log(JSON.stringify(output, null, 2));
 }
 
 module.exports = { comparePair, DEFAULTS };
