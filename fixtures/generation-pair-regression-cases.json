@@ -1,0 +1,118 @@
+[
+  {
+    "schema_version": "1.0",
+    "pair_id": "PAIR-TEMPO-KEY-CONFLICT",
+    "lineage_confidence": "exact_shared_source",
+    "takes": [
+      {
+        "clip_ref": "take-a",
+        "analysis_status": "complete",
+        "bpm": 90.5,
+        "key": "Eb minor",
+        "time_signature": "4/4",
+        "duration_s": 174.56,
+        "section_count": 13,
+        "listening_status": "complete",
+        "listening_note": "Gritty, intense, some vocal masking."
+      },
+      {
+        "clip_ref": "take-b",
+        "analysis_status": "complete",
+        "bpm": 125.7,
+        "key": "D minor",
+        "time_signature": "4/4",
+        "duration_s": 172.92,
+        "section_count": 11,
+        "listening_status": "complete",
+        "listening_note": "More repetitive hook; punchier perceived vocal."
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "pair_id": "PAIR-TECHNICAL-ALIGNMENT",
+    "lineage_confidence": "exact_shared_source",
+    "takes": [
+      {
+        "clip_ref": "take-a",
+        "analysis_status": "complete",
+        "bpm": 85.7,
+        "key": "E minor",
+        "time_signature": "4/4",
+        "duration_s": 155.48,
+        "section_count": 13,
+        "listening_status": "complete",
+        "listening_note": "Clearer vocal and controlled low end."
+      },
+      {
+        "clip_ref": "take-b",
+        "analysis_status": "complete",
+        "bpm": 85.7,
+        "key": "E minor",
+        "time_signature": "4/4",
+        "duration_s": 136.2,
+        "section_count": 11,
+        "listening_status": "complete",
+        "listening_note": "More abrasive, clipped and bass-heavy."
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "pair_id": "PAIR-ARRANGEMENT-DIVERGENCE",
+    "lineage_confidence": "exact_shared_source",
+    "takes": [
+      {
+        "clip_ref": "take-a",
+        "analysis_status": "complete",
+        "bpm": 130.1,
+        "key": "F minor",
+        "time_signature": "4/4",
+        "duration_s": 188.92,
+        "section_count": 13,
+        "listening_status": "complete",
+        "listening_note": "Spacious and atmospheric."
+      },
+      {
+        "clip_ref": "take-b",
+        "analysis_status": "complete",
+        "bpm": 128.9,
+        "key": "F minor",
+        "time_signature": "4/4",
+        "duration_s": 302.4,
+        "section_count": 24,
+        "listening_status": "complete",
+        "listening_note": "Denser, industrial and linear."
+      }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "pair_id": "PAIR-ANALYSIS-PENDING",
+    "lineage_confidence": "same_generation_timestamp",
+    "takes": [
+      {
+        "clip_ref": "take-a",
+        "analysis_status": "processing",
+        "bpm": null,
+        "key": null,
+        "time_signature": null,
+        "duration_s": null,
+        "section_count": null,
+        "listening_status": "unknown",
+        "listening_note": null
+      },
+      {
+        "clip_ref": "take-b",
+        "analysis_status": "complete",
+        "bpm": 100,
+        "key": "A minor",
+        "time_signature": "4/4",
+        "duration_s": 180,
+        "section_count": 10,
+        "listening_status": "not_requested",
+        "listening_note": null
+      }
+    ]
+  }
+]
