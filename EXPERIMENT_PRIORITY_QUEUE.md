@@ -12,6 +12,7 @@ Status: QUEUED
 Status: QUEUED
 
 ## P1
+- AUDIO-PAIR-REGRESSION-001 — generation-pair timing/key/runtime/section comparator; branch + draft PR #9, local tests pass and GitHub Actions self-test passed; thresholds and ground-truth calibration remain open.
 - AUDIO-BPM-001 — BPM/timing validation
 - AUDIO-KEY-001 — key-estimation validation
 - AUDIO-PHRASE-001 — phrase/bar alignment

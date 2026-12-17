@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bad-d-audio-forge/generation-pair/v1",
+  "title": "BAD-D Generation Pair Evidence",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pair_id",
+    "lineage_confidence",
+    "takes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "pair_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lineage_confidence": {
+      "enum": [
+        "exact_shared_source",
+        "same_generation_timestamp",
+        "human_confirmed",
+        "unknown"
+      ]
+    },
+    "takes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "clip_ref",
+          "analysis_status",
+          "bpm",
+          "key",
+          "time_signature",
+          "duration_s",
+          "section_count"
+        ],
+        "properties": {
+          "clip_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "analysis_status": {
+            "enum": [
+              "complete",
+              "processing",
+              "unavailable",
+              "unknown"
+            ]
+          },
+          "bpm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "time_signature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration_s": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "section_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "listening_status": {
+            "enum": [
+              "complete",
+              "blocked",
+              "not_requested",
+              "unknown"
+            ]
+          },
+          "listening_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

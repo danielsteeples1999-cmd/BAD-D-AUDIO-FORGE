@@ -6,6 +6,6 @@
   "scripts": {
     "fixture": "node tools/generate-fixture.cjs",
     "probe": "node tools/audio-probe.cjs",
-    "self-test": "node tools/self-test.cjs && node tools/audio-probe-regression-test.cjs"
+    "self-test": "node tools/self-test.cjs && node tools/audio-probe-regression-test.cjs && node tools/generation-pair-regression-test.cjs && node tools/suno-pair-adapter-test.cjs"
   }
 }
