@@ -4,7 +4,7 @@ Purpose: compare two takes from one Suno generation or one source-linked remix g
 
 ## Inputs
 
-The versioned contract is `contracts/generation-pair.schema.json`. It requires two takes and records the lineage-confidence level separately from analysis results. Use anonymised clip references in public fixtures; never commit private song IDs, signed media URLs, credentials, lyrics or private metadata.
+The versioned contract is `contracts/generation-pair.schema.json`. The normalizer in `tools/suno-pair-adapter.cjs` maps Suno library metadata and analysis fields into that contract. It requires two takes and records lineage confidence separately from analysis results. Use anonymised clip references in public fixtures; never commit private song IDs, signed media URLs, credentials, lyrics or private metadata.
 
 ## Rules
 
@@ -20,6 +20,7 @@ Thresholds are initial experiment defaults, not validated universal tolerances. 
 ## Run
 
 ```sh
+node tools/suno-pair-adapter-test.cjs
 node tools/generation-pair-regression-test.cjs
 node tools/generation-pair-regression.cjs fixtures/generation-pair-regression-cases.json
 ```
