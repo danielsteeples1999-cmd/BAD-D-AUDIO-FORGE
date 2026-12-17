@@ -57,9 +57,12 @@ function findPairCandidates(records, analyses = {}) {
 
   for (const record of unique.values()) {
     const source = sourceSignature(record);
-    if (source) {
-      if (!sourceGroups.has(source)) sourceGroups.set(source, []);
-      sourceGroups.get(source).push(record);
+    if (source && record.created_at) {
+      // A shared source can be reused across separate remix generations.
+      // Require the exact generation timestamp as well as the source ID.
+      const sourceGeneration = source + "@" + record.created_at;
+      if (!sourceGroups.has(sourceGeneration)) sourceGroups.set(sourceGeneration, []);
+      sourceGroups.get(sourceGeneration).push(record);
       continue;
     }
     const generation = generationSignature(record);
