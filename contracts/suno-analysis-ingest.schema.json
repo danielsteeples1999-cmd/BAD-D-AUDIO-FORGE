@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bad-d-audio-forge/suno-analysis-ingest/v1",
+  "title": "Suno Analysis Ingest Record",
+  "type": "object",
+  "required": [
+    "clip_ref",
+    "analysis_status",
+    "bpm",
+    "key",
+    "time_signature",
+    "duration_s",
+    "section_count"
+  ],
+  "properties": {
+    "clip_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analysis_status": {
+      "enum": [
+        "complete",
+        "processing",
+        "unavailable",
+        "unknown"
+      ]
+    },
+    "bpm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "key": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time_signature": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "duration_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "section_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}
